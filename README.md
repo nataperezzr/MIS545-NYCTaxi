@@ -126,18 +126,6 @@ Only pickup zone, drop-off zone and pickup time are used. This is the version a 
 
 This ranking is the team's model comparison table. The boosting and linear numbers come from the notebooks and scripts in this repo. The decision tree, bagging and random forest numbers are from Zhanel's runs, and the random forest section below shows what `random_forest.py` produces.
 
-### Post-trip models (distance and duration added)
-
-Knowing the real distance and duration, which are only known after the ride, makes the predictions much better.
-
-| Model | MAE ($) | RMSE ($) | R2 |
-|---|---|---|---|
-| XGBoost (Sean) | 2.58 | 5.80 | 0.882 |
-| LightGBM (Sean) | 2.61 | 5.78 | 0.883 |
-| CatBoost (Sean) | 2.69 | 5.99 | 0.875 |
-| Linear, Ridge, Lasso (Apurbo) | 3.76 | 6.98 | 0.830 |
-
-The boosting post-trip numbers use the notebook's default settings (no tuning). Distance and duration cut the error by about $1.70 to $2.30 per trip for boosting and about $4.30 for the linear models.
 
 ### Linear models (Apurbo)
 
@@ -185,7 +173,7 @@ _Pre-trip, whole month. Numbers from the team's results table; run `python rando
 | Random Forest | Pre-trip | 4.76 | 8.40 | 0.754 |
 <!-- RF-RESULTS:END -->
 
-### What drives the fare? (SHAP, Sean)
+### What drives the fare? (SHAP, Natalia)
 
 From `notebooks/boosting/XGBoost_Pre_trip_SHAP.ipynb`: pre-trip XGBoost, trained on 2,729,367 trips, validated on 584,865 and tested on 584,865. SHAP was computed on 10,000 random test trips. The average size of each feature's effect on the predicted fare:
 
@@ -210,6 +198,21 @@ streamlit run app.py
 ```
 
 `train_model.py` saves `models/xgb_pretrip.json` and `models/metrics.json`. If those two files are already in the repo, skip the training step and just run `streamlit run app.py`. Use `python train_model.py --sample 300000` for a quick test run.
+
+https://nyctaxi-predict.streamlit.app/
+
+### Post-trip models (distance and duration added)
+
+Knowing the real distance and duration, which are only known after the ride, makes the predictions much better.
+
+| Model | MAE ($) | RMSE ($) | R2 |
+|---|---|---|---|
+| XGBoost (Sean) | 2.58 | 5.80 | 0.882 |
+| LightGBM (Sean) | 2.61 | 5.78 | 0.883 |
+| CatBoost (Sean) | 2.69 | 5.99 | 0.875 |
+| Linear, Ridge, Lasso (Apurbo) | 3.76 | 6.98 | 0.830 |
+
+The boosting post-trip numbers use the notebook's default settings (no tuning). Distance and duration cut the error by about $1.70 to $2.30 per trip for boosting and about $4.30 for the linear models.
 
 ## Notes
 - The raw "May 2026" file contains some trips with wrong dates (for example 2009). `linear_models.py` drops every trip whose pickup is outside May 2026 (`--all-dates` turns this off). Any notebook that uses this file should do the same, so all models are scored on the same trips.
