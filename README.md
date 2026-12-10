@@ -12,7 +12,7 @@ Each model is trained two ways:
 
 | Path | What it is | Who |
 |---|---|---|
-| `notebooks/boosting/XGBoost_Pre_trip_SHAP.ipynb` | Pre-trip XGBoost: tuning, test results, feature importance, SHAP, example fares | Sean |
+| `notebooks/boosting/XGBoost_Pre_trip_SHAP.ipynb` | Pre-trip XGBoost: tuning, test results, feature importance, SHAP, example fares | Natalia |
 | `notebooks/boosting/project_boost_2.ipynb` | XGBoost, LightGBM, CatBoost, pre-trip and post-trip, whole month | Sean |
 | `notebooks/boosting/NYC_Yellow_Taxi_Boosting_3_Models_Pre_vs_Post_Colab.ipynb` | First boosting notebook (100,000-trip sample) | Sean |
 | `random_forest.py` | Decision tree, bagging and random forest (runnable script) | Zhanel |
@@ -20,8 +20,7 @@ Each model is trained two ways:
 | `linear_models.py` | Linear, Ridge, Lasso and logistic regression (runnable script) | Apurbo |
 | `notebooks/linear/` | Notebook version of the linear models (calls `linear_models.py`) | Apurbo |
 | `app.py`, `train_model.py` | Streamlit fare estimator and the script that trains its model | Team |
-| `data/` | Put the dataset here (see below). `taxi_zones.csv` has the zone names for the app | |
-| `results/` | Tables and plots are saved here when you run the code (not saved to git) | |
+
 
 ## The data
 
